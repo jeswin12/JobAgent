@@ -5,7 +5,7 @@ A personal job-search agent that runs on my laptop and reports to my phone. It p
 > Status: running every day on my own laptop since 9 Dec 2026, for my own job search.
 
 ## The problem
-Entry-level remote roles open to someone in India with no work authorization elsewhere are rare: in my manual searches roughly 1 in 12 "remote" postings actually qualified. Checking boards by hand twice a day took hours, and most of that time went on postings that failed a hard rule (location, seniority, visa, pay floor, night shifts).
+Entry-level remote roles open to someone in India with no work authorization elsewhere are rare: in one real scan, 435 of 437 new "remote" postings failed at least one hard rule. Checking boards by hand twice a day took hours, and most of that time went on postings that failed a hard rule (location, seniority, visa, pay floor, night shifts).
 
 ## Approach
 ```
@@ -49,6 +49,8 @@ In the first week the agent scored a "remote" ModMed job 65/100 and sent it to m
 Python 3.12 · httpx · python-telegram-bot (long polling + job queue) · Google Gemini API · Ollama · SQLite · openpyxl · pytest (155 tests, no network needed)
 
 ## Results
+Scans on 9–11 Dec 2026 pulled 3,700–4,100 postings each. On 14 Dec I removed Jobgether, whose "partner company" listings hide the real employer, and scans dropped to about 2,300 postings. I chose fewer listings over listings I can't verify.
+
 One real scan (14 Dec 2026): **2,264 postings fetched, 437 new, 435 rejected by the rules** (each with a stored reason), 2 sent on to AI scoring. That ratio is the point: almost every "remote" posting fails a hard rule, and the agent reads them so I don't have to.
 
 Company discovery run (same day): 427 companies tested, 69 had jobs open to India, 31 had jobs that fit my target roles and were added or shortlisted.
