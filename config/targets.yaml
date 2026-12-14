@@ -1,0 +1,118 @@
+# Company career boards checked on every scan (their own pages, so jobs found here are "on the company page").
+# ats: greenhouse | lever | ashby | workable
+# slug: the last part of the company's board URL, e.g. job-boards.greenhouse.io/<slug>, jobs.lever.co/<slug>,
+#       jobs.ashbyhq.com/<slug>, apply.workable.com/<slug>
+# Add companies that hire remote worldwide / India. Do NOT add Canadian companies.
+# Each slug below was seen live on the company's own board in Nov–Dec 2026 (research saved in project doc
+# job-hunt/company-intel.md). Most of their roles will still be rejected by your filters — that is expected.
+# If a board shows up under "Sources that failed" for 3 scans in a row, remove it or fix the slug.
+
+companies:
+  # ---- Remote-first, hire non-engineers in India (best fit) ----
+  - name: GitLab              # all-remote, US; India entity; CSE, PMO, ops roles "Remote, India"
+    ats: greenhouse
+    slug: gitlab
+  - name: Remote              # remote.com, EOR company; "Onboarding Operations Specialist - APAC, Remote-India"
+    ats: greenhouse
+    slug: remotecom
+  - name: Sprinto             # compliance SaaS (Bengaluru + SF); Remote (India) onboarding PM, CSM, associate TAM
+    ats: lever
+    slug: Sprinto
+  - name: Weave               # US (Lehi, UT); implementation specialist roles "100% remote within India"
+    ats: ashby
+    slug: weave
+  - name: SpotOn              # US restaurant/POS software; "Software Implementation & Support Specialist – India (Remote)"
+    ats: ashby
+    slug: spoton
+  - name: CertifyOS           # US healthcare credentialing; operations roles Bengaluru/remote
+    ats: ashby
+    slug: certifyos
+  - name: Coinbase            # US; remote-first not remote-only (offsites); India remote ops/CX/WFM/onboarding analyst roles
+    ats: greenhouse
+    slug: coinbase
+
+  # ---- Larger companies with some India-remote roles (mostly technical; keep for the occasional ops role) ----
+  - name: Twilio              # US; many "Remote - India" roles
+    ats: greenhouse
+    slug: twilio
+  - name: MariaDB             # "Customer Success Manager, Remote - India"
+    ats: greenhouse
+    slug: mariadbplc
+  - name: FourKites           # US logistics SaaS; "Chennai or Remote, India" CSM roles
+    ats: greenhouse
+    slug: fourkites
+  - name: Canonical           # UK; "Home based - Worldwide"; very long written + psychometric process
+    ats: greenhouse
+    slug: canonical
+  - name: Zapier              # US, all-remote; AI-fluency screening at every stage
+    ats: ashby
+    slug: zapier
+  - name: PeopleGrove         # US higher-ed SaaS; you applied 6 Dec 2026
+    ats: lever
+    slug: peoplegrove
+
+
+  # ---- Added 14 Dec 2026 from the discover run (jobs that are remote AND open to India AND fit your roles) ----
+  - name: "Supabase"   # remote-only; 53 jobs open to India; you applied 12 Dec
+    ats: ashby
+    slug: supabase
+  - name: "Anthropic"   # US AI lab; 18 open to India
+    ats: greenhouse
+    slug: anthropic
+  - name: "OpenAI"   # US AI lab; few India-open roles, mostly SF
+    ats: ashby
+    slug: openai
+  - name: "ElevenLabs"   # AI voice; remote-first, India roles
+    ats: ashby
+    slug: elevenlabs
+  - name: "Turing"   # US; India - Remote delivery roles
+    ats: greenhouse
+    slug: turing
+  - name: "Invisible Technologies"   # AI training ops; Worldwide roles
+    ats: greenhouse
+    slug: invisible
+  - name: "Stripe"   # US/IE; 115 remote, 68 open to India
+    ats: greenhouse
+    slug: stripe
+  - name: "Okta"   # US; 102 open to India (many office, rules filter them)
+    ats: greenhouse
+    slug: okta
+  - name: "Cloudflare"   # US; some APAC roles are hybrid, rules filter them
+    ats: greenhouse
+    slug: cloudflare
+  - name: "Elastic"   # distributed; Bangalore + remote India
+    ats: greenhouse
+    slug: elastic
+  - name: "Adobe"   # US; some 'Remote India' roles
+    ats: workday
+    slug: adobe.wd5/external_experienced
+  - name: "Airbnb"   # US; India ops roles, check remote
+    ats: greenhouse
+    slug: airbnb
+  - name: "Freshworks"   # US-HQ (Indian founders); some remote India
+    ats: smartrecruiters
+    slug: freshworks
+  - name: "Atlan"   # remote-first data company; India roles
+    ats: ashby
+    slug: atlan
+  - name: "Wrike"   # US; remote CS roles
+    ats: greenhouse
+    slug: wrike
+  - name: "Smartsheet"   # US; Bangalore + remote program roles
+    ats: greenhouse
+    slug: smartsheet
+  - name: "Bitwarden"   # remote-first; Remote APAC roles
+    ats: greenhouse
+    slug: bitwarden
+  - name: "Linear"   # remote-first; APAC CS roles
+    ats: ashby
+    slug: linear
+
+# Removed 14 Dec 2026: Jobgether's own Lever board ("partner companies"). The real employer is hidden, so
+#   the no-Canadian-employer rule can't be checked and there's nobody to ask for a referral. Jez's decision.
+# Removed 9 Dec 2026 after the first live scan: Secureframe (Lever 404) and User Interviews (Greenhouse 404) —
+#   their boards moved or closed. Re-add if you find their new board.
+# Checked and NOT added (their careers pages are not on a supported ATS, or roles don't fit):
+# - Birdeye: India "remote" implementation roles exist but the board is Paylocity, and some roles are 7:30 pm–4:30 am IST.
+# - Safeguard Global: implementation project roles, but recent ones are US/Canada/Mexico; board not on a supported ATS.
+# - TCS, Infosys, Wipro, IBM, Capgemini: office/hybrid mandates; NVIDIA: Workday, senior engineering only.

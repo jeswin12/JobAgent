@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>We Work Remotely: Product Jobs</title>
+<item>
+  <media:content url="https://example.com/logo.gif" type="image/png"/>
+  <title>CommonLit: Production Coordinator</title>
+  <region>USA Only</region><country></country><state></state><skills></skills>
+  <category>Product</category><type>Full-Time</type>
+  <description>&lt;p&gt;Review workbook files before print.&lt;/p&gt;</description>
+  <pubDate>Mon, 07 Dec 2026 10:20:06 +0000</pubDate>
+  <expires_at>Sat, 12 Dec 2026 04:59:59 +0000</expires_at>
+  <guid>https://weworkremotely.com/remote-jobs/commonlit-production-coordinator</guid>
+  <link>https://weworkremotely.com/remote-jobs/commonlit-production-coordinator?utm_source=rss</link>
+</item>
+<item>
+  <title>Acme: Implementation Specialist</title>
+  <region>Anywhere in the World</region>
+  <category>All Other Remote</category><type>Full-Time</type>
+  <description>&lt;p&gt;Onboard customers.&lt;/p&gt;</description>
+  <pubDate>Sun, 06 Dec 2026 09:00:00 +0000</pubDate>
+  <guid>https://weworkremotely.com/remote-jobs/acme-implementation-specialist</guid>
+  <link>https://weworkremotely.com/remote-jobs/acme-implementation-specialist</link>
+</item>
+</channel></rss>

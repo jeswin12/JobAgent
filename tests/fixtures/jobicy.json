@@ -1,0 +1,5 @@
+{"apiVersion": "2", "jobCount": 1, "hasMore": false, "success": true, "jobs": [
+ {"id": 140001, "url": "https://jobicy.com/jobs/140001-project-coordinator", "jobTitle": "Project Coordinator &amp; PMO",
+  "companyName": "Initrode", "jobIndustry": ["Management"], "jobType": ["Full-Time"], "jobGeo": "APAC", "jobLevel": "Junior",
+  "jobExcerpt": "Coordinate projects", "jobDescription": "<p>Coordinate projects across teams.</p>",
+  "pubDate": "2026-12-06T08:00:00+00:00", "salaryMin": 20000, "salaryMax": 30000, "salaryCurrency": "USD", "salaryPeriod": "yearly"}]}

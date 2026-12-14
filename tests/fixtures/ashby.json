@@ -1,0 +1,20 @@
+{
+ "jobs": [
+  {
+   "id": "z1",
+   "title": "AI Operations Associate",
+   "location": "Remote",
+   "secondaryLocations": [
+    {
+     "location": "India"
+    }
+   ],
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "publishedAt": "2026-12-04T06:00:17.753107+00:00",
+   "jobUrl": "https://jobs.ashbyhq.com/co/z1",
+   "applyUrl": "https://jobs.ashbyhq.com/co/z1/application",
+   "descriptionPlain": "Run AI workflows."
+  }
+ ]
+}

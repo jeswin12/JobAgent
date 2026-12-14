@@ -1,0 +1,38 @@
+{
+ "updatedAt": 1796450417,
+ "nextCursor": null,
+ "limit": 20,
+ "totalCount": 2,
+ "jobs": [
+  {
+   "title": "Implementation Specialist",
+   "companyName": "Acme SaaS",
+   "companySlug": "acme",
+   "employmentType": "Full Time",
+   "minSalary": 18000,
+   "maxSalary": 24000,
+   "currency": "usd",
+   "salaryPeriod": "year",
+   "seniority": [
+    "Entry-level"
+   ],
+   "locationRestrictions": [
+    "India",
+    "Philippines"
+   ],
+   "description": "<p>Onboard new customers. 1-2 years of experience.</p>",
+   "pubDate": 1796450417,
+   "applicationLink": "https://himalayas.app/companies/acme/jobs/implementation-specialist",
+   "guid": "acme-impl-1"
+  },
+  {
+   "title": "Operations Coordinator",
+   "companyName": "OldCo",
+   "locationRestrictions": [],
+   "description": "x",
+   "pubDate": 1794895217,
+   "applicationLink": "https://himalayas.app/companies/oldco/jobs/ops",
+   "guid": "oldco-1"
+  }
+ ]
+}

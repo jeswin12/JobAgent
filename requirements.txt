@@ -1,0 +1,11 @@
+# JobAgent dependencies. Install with: pip install -r requirements.txt
+httpx>=0.27
+python-telegram-bot[job-queue]>=22.0
+google-genai>=1.0
+ollama>=0.4
+anthropic>=0.40        # optional provider, off by default
+openpyxl>=3.1
+python-dotenv>=1.0
+PyYAML>=6.0
+tzdata                 # Windows has no time-zone database of its own; zoneinfo needs this
+pytest>=8.0

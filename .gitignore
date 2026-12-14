@@ -1,0 +1,28 @@
+# Secrets: never commit (covers .env, .env.txt, jobagent/.env.txt, copies like .env.backup)
+.env
+*.env
+.env*
+**/.env*
+*.env.txt
+!.env.example
+
+# Local data: database, exports, logs
+data/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Windows / editors
+Thumbs.db
+.vscode/
+
+# Personal files: never public
+config/experience.md
+Job_Search_Master*.md
+*.log
+*.xlsx
+*.db
+*.sqlite

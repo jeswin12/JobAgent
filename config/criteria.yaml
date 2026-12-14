@@ -1,0 +1,329 @@
+# JobAgent hard filters. Edit this file to change the rules; no code changes needed.
+# Source: project doc job-hunt/criteria.md (updated 2026-12-06).
+#
+# Three outcomes per job:
+#   reject - breaks a rule; never shown (reason stored, see /status)
+#   flag   - code could not decide an eligibility rule; AI scores it, you check it
+#   pass   - meets every rule code can check
+# "asks" are questions for the first screen (salary, shift, contract); they never reject.
+
+freshness:
+  max_age_days: 7
+  live_check: true                   # re-open the posting URL before alerting you
+
+location:
+  # Pass if the posting's location text mentions any of these
+  allowed_scopes:
+    - worldwide
+    - anywhere
+    - global
+    - globally
+    - international
+    - india
+    - apac
+    - asia
+    - asia pacific
+    - asia-pacific
+    - emea and apac
+  # A place named in the TITLE that excludes India -> reject (e.g. "Sales Associate - New York",
+  # "Analyst | United Kingdom | Remote"). Some boards label these "Anywhere in the World" anyway.
+  title_places:
+    - united states
+    - usa
+    - u.s.
+    - north america
+    - americas
+    - canada
+    - united kingdom
+    - europe
+    - emea
+    - latam
+    - ireland
+    - germany
+    - spain
+    - france
+    - netherlands
+    - poland
+    - portugal
+    - brazil
+    - mexico
+    - colombia
+    - argentina
+    - philippines
+    - australia
+    - japan
+    - new york
+    - san francisco
+    - los angeles
+    - chicago
+    - austin
+    - boston
+    - seattle
+    - texas
+    - california
+    - florida
+    - maryland
+    - hawaii
+  # Same, but only when written in capitals (so "us" in "Join us" doesn't count)
+  title_place_codes: [US, UK, EU, AMER, NA, LATAM, EMEA, DACH]
+  # Location text that says nothing useful -> flag
+  vague_terms:
+    - remote
+    - remote only
+    - fully remote
+    - multiple locations
+
+employer:
+  # Canadian or Canadian-HQ employers you have spotted. Rejected on sight.
+  company_blocklist:
+    - SOTI          # Mississauga, Canada (found 9 Dec 2026 via Jobgether)
+    - Jobgether (partner companies)   # hidden employer; removed 14 Dec 2026
+    - Cohere                        # Canadian HQ
+    - Ada                           # Canadian HQ
+    - Ada Support                   # Canadian HQ
+    - Shopify                       # Canadian HQ
+    - ApplyBoard                    # Canadian HQ
+    - Kira Talent                   # Canadian HQ
+    - Wealthsimple                  # Canadian HQ
+    - Clio                          # Canadian HQ
+    - Hootsuite                     # Canadian HQ
+    - Wattpad                       # Canadian HQ
+  # Posted by an agency/aggregator for a hidden client -> ask who the real employer is
+  hidden_employer_phrases:
+    - on behalf of a partner company
+    - on behalf of our client
+    - our client is looking
+    - confidential client
+  # Phrases that suggest a Canadian employer -> flag
+  canadian_signals:
+    - headquartered in canada
+    - based in canada
+    - canadian company
+    - headquartered in toronto
+    - headquartered in vancouver
+    - headquartered in montreal
+    - headquartered in waterloo
+
+work_authorization:
+  # Reject when one of these is followed by a country other than India
+  country_phrases:
+    - authorized to work in
+    - authorised to work in
+    - authorization to work in
+    - authorisation to work in
+    - eligible to work in
+    - right to work in
+    - legally work in
+    - must reside in
+    - must be located in
+    - must live in
+    - must be based in
+    - residents of
+    - citizen of
+    - citizens of
+  # Reject on sight
+  reject_phrases:
+    - security clearance
+    - green card holder
+    - us citizens only
+    - u.s. citizens only
+    - us citizenship
+    - u.s. citizenship
+  # Flag (often harmless in a worldwide-remote post, but check)
+  flag_phrases:
+    - visa sponsorship
+    - work authorization
+    - work authorisation
+    - permanent resident
+
+level:
+  max_required_years: 3              # reject a stated minimum above this
+  reject_title_words:
+    - senior
+    - sr
+    - lead
+    - manager
+    - principal
+    - head
+    - director
+    - staff
+    - vp
+    - chief
+    - architect
+  # These titles skip the "manager" rule but get flagged (junior PM roles exist)
+  flag_title_phrases:
+    - project manager
+    - junior project manager
+    - associate project manager
+    - technical project manager
+
+role_type:
+  # Reject if the TITLE contains any of these (coding-primary or wrong field)
+  reject_title_words:
+    - engineer
+    - developer
+    - programmer
+    - devops
+    - sre
+    - data scientist
+    - machine learning
+    - python
+    - sql
+    - designer
+    - accountant
+    - nurse
+    - physician
+    - sales representative
+    - account executive
+    - co-founder
+    - founder
+    - ceo
+    - cto
+    - trader
+    - therapist
+    - hospitalist
+    - teacher
+    - translator
+  # Exceptions: titles containing these are NOT rejected by the list above
+  allow_title_phrases:
+    - implementation engineer        # often non-coding onboarding work: AI scores it
+    - solutions engineer
+  # Your target roles: the TITLE must contain at least one of these, or the job is rejected as
+  # "not one of your target roles". Added 9 Dec 2026 after the first live scan let through
+  # accountants, SAP consultants, traders and Spanish call-centre ads. Add words here if good jobs get rejected.
+  target_title_words:
+    - coordinator
+    - implementation
+    - onboarding
+    - project
+    - program
+    - programme
+    - pmo
+    - operations
+    - ops
+    - customer success
+    - client success
+    - deployment
+    - delivery
+    - enablement
+    - business analyst
+    - systems analyst
+    - process analyst
+    - ai
+    - automation
+    - workflow
+  # TEER 4 customer-service work: does not count for PR
+  reject_teer4_title_phrases:
+    - customer service representative
+    - customer support representative
+    - customer support agent
+    - customer service agent
+    - call centre
+    - call center
+    - chat agent
+    - chat support
+    - telesales
+    - telemarketing
+  # Kept but labelled "side income only, does not count for PR"
+  side_income_title_phrases:
+    - ai trainer
+    - rater
+    - data labelling
+    - data labeling
+    - annotator
+    - annotation
+    - search evaluator
+    - evaluator
+  # Reject if the description demands one of these languages
+  other_languages:
+    - german
+    - french
+    - spanish
+    - portuguese
+    - italian
+    - dutch
+    - japanese
+    - korean
+    - mandarin
+    - chinese
+    - arabic
+    - russian
+    - ukrainian
+    - polish
+    - turkish
+    - hebrew
+    - swedish
+    - norwegian
+    - danish
+    - finnish
+
+pay:
+  floor_inr_lpa: 8
+  # Reject only when the TOP of the stated range is below floor x this margin
+  reject_margin: 0.9
+  # Approximate INR per unit. Edit when rates move; only used for the salary floor.
+  fx_to_inr:
+    INR: 1
+    USD: 88
+    EUR: 95
+    GBP: 110
+    CAD: 63
+    AUD: 57
+    SGD: 66
+    AED: 24
+  reject_phrases:
+    - commission only
+    - commission-only
+    - unpaid
+
+hours:
+  # Reject on sight
+  reject_phrases:
+    - 6 days a week
+    - six days a week
+    - 6-day work week
+    - 6 day work week
+    - 6 days/week
+  # Mentioned -> ask about it in the first screen
+  night_phrases:
+    - night shift
+    - graveyard
+    - overnight shift
+    - us shift
+    - us hours
+    - est hours
+    - pst hours
+
+scam:
+  reject_phrases:
+    - pay to start
+    - registration fee
+    - training fee
+    - starter kit fee
+    - telegram only
+    - whatsapp only
+    - contact us on telegram
+    - contact us on whatsapp
+    - message us on telegram
+    - message us on whatsapp
+
+contract:
+  # Mentioned -> ask: confirm with your immigration lawyer before accepting
+  contractor_phrases:
+    - independent contractor
+    - contractor
+    - "1099"
+    - employer of record
+    - freelance
+    - b2b contract
+
+scoring:
+  push_score_threshold: 60           # send to Telegram only at or above this score (Jez chose 60 on 9 Dec 2026)
+  batch_size: 6                      # jobs per AI request (fewer requests = less quota)
+  max_jobs_per_scan: 60              # never send more than this to the AI in one scan
+  description_chars: 2500            # description length sent to the AI per job
+
+role_families:                       # priority order, used by the scorer
+  A: [implementation, onboarding, junior business analyst, customer success associate]
+  B: [it project coordinator, junior project manager, project assistant, pmo analyst, operations coordinator, it operations coordinator, product operations]
+  C: [ai operations, ai implementation, ai program analyst]

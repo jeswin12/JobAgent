@@ -1,0 +1,5 @@
+{"jobs": [
+ {"id": "abc123", "title": "AI Operations Associate", "company": "Hooli", "url": "https://jobgether.com/offer/abc123",
+  "location": "Anywhere", "remote": "fully remote", "contractType": "full-time", "experience": "junior-1-3-years",
+  "salaryRange": "60000-80000 EUR", "jobFunctions": ["Operations"], "postedAt": "2026-12-07T10:00:00Z"}],
+ "pagination": {"page": 1, "limit": 25, "hasMore": false}}

@@ -1,0 +1,99 @@
+# Companies to TEST before they go into targets.yaml. Run:
+#   .venv\Scripts\python -m jobagent discover          (prints which boards work and how many jobs are open to India)
+#   .venv\Scripts\python -m jobagent discover --add    (adds the ones with at least one India-open job)
+# Names only: JobAgent guesses the board on Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Breezy.
+# Workday and Amazon need ats + slug. Never add Canadian companies (Cohere, Ada, Shopify, ApplyBoard... are excluded).
+# Picked 14 Dec 2026 from: remote-first companies with India hiring, AI companies, EdTech/admissions (your niche),
+# and big names you asked for. Expect most big names to show 0 India-open jobs: in India they are office/hybrid.
+
+groups:
+  AI companies (remote-friendly ops, implementation, data ops):
+    - ElevenLabs
+    - Invisible Technologies
+    - Turing
+    - Hugging Face
+    - Scale AI
+    - Mercor
+    - micro1
+    - Sarvam AI
+    - Haptik
+    - Uniphore
+    - Observe.AI
+    - Gupshup
+    - Yellow.ai
+    - Relevance AI
+    - n8n
+    - LangChain
+    - Synthesia
+    - AssemblyAI
+    - Deepgram
+    - Glean
+    - Writer
+    - Jasper
+    - Replit
+    - Perplexity
+    - Mistral AI
+    - Anthropic
+    - OpenAI
+    - Sierra
+    - Decagon
+    - Lindy
+    - CrewAI
+  Remote-first companies that employ in India:
+    - Deel
+    - Multiplier
+    - Oyster
+    - Remofirst
+    - Skuad
+    - Velocity Global
+    - Papaya Global
+    - Atlas HXM
+    - Hubstaff
+    - Toggl
+    - Doist
+    - Buffer
+    - Help Scout
+    - Elastic
+    - Grafana Labs
+    - PostHog
+    - Supabase
+    - Sourcegraph
+    - Mattermost
+    - Wikimedia Foundation
+    - Mozilla
+    - HighLevel
+    - Hotjar
+    - Gainsight
+    - ChurnZero
+    - Chargebee
+    - Hevo Data
+    - Airtable
+    - Notion
+    - ClickUp
+    - Miro
+    - Calendly
+    - Webflow
+  EdTech and admissions (your niche):
+    - Coursera
+    - Instructure
+    - Ellucian
+    - Anthology
+    - Element451
+    - Handshake
+    - Crimson Education
+    - Cialfo
+    - Leap Scholar
+    - Studyportals
+    - upGrad
+    - Udemy
+  Big names (Workday / Amazon, exact boards):
+    - {name: NVIDIA, ats: workday, slug: nvidia.wd5/NVIDIAExternalCareerSite}
+    - {name: Salesforce, ats: workday, slug: salesforce.wd12/External_Career_Site}
+    - {name: Adobe, ats: workday, slug: adobe.wd5/external_experienced}
+    - {name: Intel, ats: workday, slug: intel.wd1/External}
+    - {name: Mastercard, ats: workday, slug: mastercard.wd1/CorporateCareers}
+    - {name: Walmart, ats: workday, slug: walmart.wd5/WalmartExternal}
+    - {name: PayPal, ats: workday, slug: paypal.wd1/jobs}
+    - {name: Dell, ats: workday, slug: dell.wd1/External}
+    - {name: Workday, ats: workday, slug: workday.wd5/Workday}
+    - {name: Amazon, ats: amazon, slug: IND}
