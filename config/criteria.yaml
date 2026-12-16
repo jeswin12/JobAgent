@@ -8,7 +8,7 @@
 # "asks" are questions for the first screen (salary, shift, contract); they never reject.
 
 freshness:
-  max_age_days: 7
+  max_age_days: 10                   # Jez, 15 Dec 2026: 10 days (was 7)
   live_check: true                   # re-open the posting URL before alerting you
 
 location:
@@ -324,6 +324,7 @@ scoring:
   description_chars: 2500            # description length sent to the AI per job
 
 role_families:                       # priority order, used by the scorer
-  A: [implementation, onboarding, junior business analyst, customer success associate]
-  B: [it project coordinator, junior project manager, project assistant, pmo analyst, operations coordinator, it operations coordinator, product operations]
-  C: [ai operations, ai implementation, ai program analyst]
+  # Jez, 15 Dec 2026: AI roles first (career direction: AI implementation / AI operations).
+  A: [ai implementation, ai automation, ai operations, ai solutions associate, ai program coordinator, ai project coordinator, workflow automation, gen ai associate]
+  B: [implementation specialist, onboarding specialist, solutions associate, junior business analyst, technical project coordinator, it project coordinator, junior project manager, product operations]
+  C: [operations coordinator, it operations coordinator, pmo analyst, project assistant, customer success associate]

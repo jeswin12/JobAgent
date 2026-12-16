@@ -35,7 +35,7 @@ def test_good_job_passes():
 
 # ---------- freshness ----------
 def test_old_posting_rejected():
-    assert check(posted_at=NOW - timedelta(days=9)).status == "reject"
+    assert check(posted_at=NOW - timedelta(days=12)).status == "reject"   # limit is 10 days
 
 
 def test_unknown_date_flagged():

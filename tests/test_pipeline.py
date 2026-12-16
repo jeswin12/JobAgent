@@ -75,3 +75,18 @@ def test_split_message_keeps_everything():
 
 def test_secrets_redacted():
     assert redact("token 123:ABC failed", ["123:ABC"]) == "token *** failed"
+
+
+def test_recheck_saves_verdict_when_source_has_a_colon(setup, monkeypatch):
+    """Company-board ids look like 'lever:acme:123'; recheck must rebuild the same id or nothing is saved."""
+    from jobagent.employer import Verdict
+    from jobagent.models import FilterResult
+    settings, db, _ = setup
+    job = Job(source="lever:acme", source_id="123", company="Acme", title="Project Coordinator",
+              url="https://jobs.lever.co/acme/123", location_text="Remote", posted_at=NOW - timedelta(days=1))
+    db.insert_job(job, FilterResult())
+    seen = []
+    monkeypatch.setattr(pipeline, "verify_job", lambda j, days: seen.append(j.id) or Verdict(live=False))
+    report = pipeline.recheck(settings, db)
+    assert seen == ["lever:acme:123"]
+    assert report["gone"] == 1 and len(report["dropped"]) == 1 and "posting gone" in report["dropped"][0]

@@ -17,7 +17,7 @@ Entry-level remote roles open to someone in India with no work authorization els
    hard filters in plain code  ──►  reject (reason stored) / flag (needs a human check)
               │  config/criteria.yaml: location, work authorization, level, role type, pay floor, hours, scams
               ▼
-   employer-page check (still up? really remote? posted in the last 7 days?)
+   employer-page check (still up? really remote? posted in the last 10 days?)
               │
               ▼
    LLM scoring in batches (Gemini free tier → local Ollama fallback)
@@ -46,7 +46,7 @@ In the first week the agent scored a "remote" ModMed job 65/100 and sent it to m
 `/jobs` best matches · `/scan` scan now · `/job <id>` full details · `/check <link>` run any job through the same rules · `/draft <id>` outreach notes · `/people <id>` who to contact at the company · `/recheck` re-verify saved jobs · `/applied`, `/drop`, `/rejects`, `/status`, `/export`, `/pause`, `/resume`
 
 ## Tech
-Python 3.12 · httpx · python-telegram-bot (long polling + job queue) · Google Gemini API · Ollama · SQLite · openpyxl · pytest (155 tests, no network needed)
+Python 3.12 · httpx · python-telegram-bot (long polling + job queue) · Google Gemini API · Ollama · SQLite · openpyxl · pytest (158 tests, no network needed)
 
 ## Results
 Scans on 9–11 Dec 2026 pulled 3,700–4,100 postings each. On 14 Dec I removed Jobgether, whose "partner company" listings hide the real employer, and scans dropped to about 2,300 postings. I chose fewer listings over listings I can't verify.

@@ -27,6 +27,10 @@ Score 0-100 for how likely the candidate is to get an interview:
 - 0-39: poor fit, or a requirement the candidate clearly lacks (e.g. 3+ years in a specific tool, coding, a licence).
 Penalise heavily: coding/Python/SQL as a core requirement; senior scope; on-site or region-restricted hiring;
 work authorization outside India; customer-service/call-centre agent work; night shifts through 2-3 am India time.
+Career direction: AI implementation / AI operations. Rank roles that use AI, automation or software
+implementation above plain coordination. Cap at 59 any role that is mainly admin or clerical work (project or
+office administration, data entry, scheduling, document handling, executive or personal assistant) unless
+AI, automation or software implementation is a real part of the job.
 Red-flag anything suggesting a Canadian employer, a contractor/employer-of-record set-up, or a scam.
 Reply with JSON only."""
 

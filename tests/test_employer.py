@@ -122,13 +122,13 @@ def test_board_gone(web):
     assert verdict.live is False
 
 
-def test_jobgether_partner_listing_flags_hidden_employer(web):
+def test_jobgether_partner_listing_rejected_hidden_employer(web):
     pages, _ = web
     job = board_job(source="lever:jobgether", company="Jobgether (partner companies)",
                     url="https://jobs.lever.co/jobgether/x", apply_url="https://jobs.lever.co/jobgether/x/apply")
     pages[job.url] = "page " * 100
     verdict = employer.verify_job(job, 7, NOW)
-    assert any("hidden" in f for f in verdict.flags) and not verdict.verified
+    assert any("hidden" in r for r in verdict.rejects) and not verdict.verified
 
 
 def test_company_ats_job_trusted_but_text_checked(web):
@@ -178,3 +178,25 @@ def test_found_on_smartrecruiters(web):
          "location": {"city": "Hyderabad", "country": "in", "remote": False}}]}
     verdict = employer.verify_job(board_job(), 7, NOW)
     assert verdict.verified and not verdict.rejects and any("Hyderabad" in f for f in verdict.flags)
+
+
+def test_board_page_date_beats_feed_date(web):
+    """Himalayas' feed said 15 Dec for a job its own page dated 13 days earlier."""
+    pages, _ = web
+    job = board_job(source="himalayas", company="Talogy", title="Project Administrator",
+                    url="https://himalayas.app/companies/talogy/jobs/project-administrator",
+                    apply_url="https://himalayas.app/companies/talogy/jobs/project-administrator")
+    old = (NOW - timedelta(days=13)).isoformat()
+    pages[job.url] = ('<script type="application/ld+json">{"@type": "JobPosting", "title": "Project Administrator",'
+                      f' "datePosted": "{old}"}}</script>' + "x" * 400)
+    verdict = employer.verify_job(job, 10, NOW)
+    assert any("job board page says posted 13 days ago" in r for r in verdict.rejects)
+
+
+def test_board_page_recent_date_passes(web):
+    pages, _ = web
+    job = board_job(source="himalayas", url="https://himalayas.app/x", apply_url="https://himalayas.app/x")
+    pages[job.url] = ('<script type="application/ld+json">{"@type": "JobPosting",'
+                      f' "datePosted": "{(NOW - timedelta(days=3)).isoformat()}"}}</script>' + "x" * 400)
+    verdict = employer.verify_job(job, 10, NOW)
+    assert not any("job board page" in r for r in verdict.rejects)

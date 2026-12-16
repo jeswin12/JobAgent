@@ -101,7 +101,9 @@ def recheck(settings: Settings, db: Database, limit: int = 25) -> dict:
         max_days = settings.criteria.get("freshness", {}).get("max_age_days", 7)
         report = {"checked": 0, "gone": 0, "employer_rejected": 0, "verified": 0, "unverified": 0, "dropped": []}
         for row in db.jobs_to_recheck(limit):
-            job = Job(source=row["source"], source_id=row["id"].split(":", 1)[-1], company=row["company"] or "",
+            # The id is "<source>:<source_id>" and the source itself can hold a colon ("lever:jobgether"),
+            # so cut the source off the front instead of splitting at the first colon.
+            job = Job(source=row["source"], source_id=row["id"][len(row["source"]) + 1:], company=row["company"] or "",
                       title=row["title"] or "", url=row["url"] or "", apply_url=row["apply_url"] or "",
                       location_text=row["location_text"] or "", posted_at=parse_date(row["posted_at"]),
                       description=row["description"] or "")

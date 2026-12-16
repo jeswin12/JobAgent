@@ -92,8 +92,9 @@ def verify_job(job: Job, max_age_days: int = 7, now: datetime | None = None) -> 
     verdict = Verdict()
 
     if job.source.startswith("lever:jobgether") or "jobgether" in job.company.lower():
-        verdict.flags.append("real employer hidden behind Jobgether: confirm who it is, that it is not Canadian, "
-                             "and that it is remote on their own page")
+        # Jez's decision 14 Dec 2026: skip these. The employer is hidden, so the no-Canadian-employer rule
+        # can't be checked and there is nobody to ask for a referral.
+        verdict.rejects.append("real employer hidden behind Jobgether (partner company): skipped by your rule")
     elif ":" in job.source:              # greenhouse:x, lever:x ... = already the employer's own API
         verdict.live, verdict.verified, verdict.employer_url, verdict.how = True, True, job.url, "company ATS"
         _judge(Evidence(url=job.url, how="company ATS", text=job.description), verdict, max_age_days, now)
@@ -112,6 +113,8 @@ def verify_job(job: Job, max_age_days: int = 7, now: datetime | None = None) -> 
         except Exception as error:  # noqa: BLE001 - network trouble: don't drop the job on a guess
             log.info("board page failed for %s: %s", job.url, error)
 
+    _board_date_check(board_html, job, verdict, max_age_days, now)
+
     evidence = None
     for url in _employer_candidates(job, board_html):
         evidence = _evidence_from_url(url)
@@ -122,7 +125,7 @@ def verify_job(job: Job, max_age_days: int = 7, now: datetime | None = None) -> 
 
     if evidence is None:
         verdict.flags.append("not verified on the employer's own page: open their careers page and check "
-                             "it says Remote and was posted in the last week")
+                             f"it says Remote and was posted in the last {max_age_days} days")
         return verdict
 
     if evidence.how.endswith("gone"):
@@ -150,9 +153,33 @@ def _judge(ev: Evidence, verdict: Verdict, max_age_days: int, now: datetime) -> 
     if ev.posted_at:
         age = (now - ev.posted_at).total_seconds() / 86400
         if age > max_age_days:
-            verdict.rejects.append(f"employer page shows it was posted {age:.0f} days ago (limit {max_age_days})")
+            shown = f"{age:.1f}" if age < 10 else f"{age:.0f}"     # 7.4 days, not a rounded "7"
+            verdict.rejects.append(f"employer page shows it was posted {shown} days ago (limit: older than "
+                                   f"{max_age_days} days)")
     elif ev.posted_min_days is not None and ev.posted_min_days > max_age_days:
-        verdict.rejects.append(f"employer page says posted {ev.posted_min_days}+ days ago (limit {max_age_days})")
+        verdict.rejects.append(f"employer page says posted {ev.posted_min_days}+ days ago (limit: older than "
+                               f"{max_age_days} days)")
+
+
+def _board_date_check(board_html: str, job: Job, verdict: Verdict, max_age_days: int, now: datetime) -> None:
+    """Boards re-date old jobs in their feeds (Himalayas' API said 15 Dec for a job its own page called 13 days
+    old). The board's job page usually carries the real date, so check it too."""
+    if not board_html:
+        return
+    posting = _json_ld_posting(board_html)
+    posted = parse_date(posting.get("datePosted")) if posting else None
+    if posted:
+        age = (now - posted).total_seconds() / 86400
+        if age > max_age_days:
+            verdict.rejects.append(f"job board page says posted {age:.0f} days ago, not "
+                                   f"{job.posted_at:%d %b} as its feed claimed (limit: older than {max_age_days} days)"
+                                   if job.posted_at else
+                                   f"job board page says posted {age:.0f} days ago (limit: older than {max_age_days} days)")
+        return
+    days = _posted_days(re.sub(r"(?s)<[^>]+>", " ", board_html)[:20000])
+    if days is not None and days > max_age_days:
+        # page text, not structured data: could be a "similar jobs" box, so flag rather than reject
+        verdict.flags.append(f"job board page text says posted {days} days ago: check the real date")
 
 
 # ---------- finding the employer page ----------
